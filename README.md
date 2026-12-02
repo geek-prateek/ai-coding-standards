@@ -100,7 +100,7 @@ To remove global rules, delete only the `GLOBAL_RULES.md` section from your agen
 
 ## 🤖 Usage
 
-Once installed globally, skills **activate automatically** based on task intent and YAML `description` triggers—no manual `/skill` invocation is required.
+Once installed globally, supported agents can activate skills automatically based on task intent and YAML `description` triggers—no manual `/skill` invocation is required. Because global instruction mechanisms vary by agent (some require manual IDE configuration as shown above), do not assume installation alone guarantees activation; verify skill and rule loading in your target agent.
 
 - **Simple tasks** (typos, single-line renames, conceptual Q&A): Answered directly with zero unnecessary workflow overhead.
 - **Ambiguous or brownfield tasks**: `prompt-intelligence` clarifies gaps, maps blast radius, and protects existing behavior.

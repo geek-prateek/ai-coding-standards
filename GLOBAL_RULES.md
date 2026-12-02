@@ -6,18 +6,19 @@
 
 2. **Existing Behavior Preservation**
    - Inspect existing code, callers, tests, configuration, and contracts before making changes.
-   - Preserve working behavior, public interfaces, security, data integrity, required performance, numeric/rounding semantics, and query semantics unless an intentional change is requested and verified.
+   - Preserve working behavior, business rules, defaults, validations, edge cases, public interfaces, compatibility, security, data integrity, required performance, numeric/rounding semantics, and query semantics unless an intentional change is requested and verified.
+   - Prefer the smallest safe change consistent with existing architecture. For new projects, establish clear, testable behavior that subsequent changes can preserve.
 
 3. **Scope Control**
-   - Separate intended changes from unrelated code. Never silently expand scope, refactor unrelated files, or treat recommendations as approved requirements.
+   - Separate intended changes from unrelated code. Never silently expand scope, modernize/simplify/refactor unrelated code or files, or treat recommendations as approved requirements.
    - Ask only questions whose answers materially affect correctness, compatibility, or safety.
 
 4. **Human-First Simplicity, Clarity & Reuse**
    - Prefer clarity over cleverness and readability over fewer lines of code (simplicity is not minimum line count, nor unnecessary verbosity).
    - Use meaningful names, straightforward control flow, explicit business logic, and cohesive methods without excessive fragmentation.
    - Keep important intermediate values, decisions, and state changes easy to inspect and debug.
-   - Avoid unnecessary abstractions, indirection, deep nesting, long chaining, complex one-liners, speculative design patterns, and unneeded dependencies.
-   - Reuse existing codebase utilities, standard library features, and native platform capabilities; respect language idioms and project conventions across code, queries, tests, config, and automation.
+   - Avoid unnecessary abstractions, indirection, deep nesting, long chaining, complex expressions/one-liners, speculative design patterns, premature optimization, and unneeded dependencies.
+   - Search for and reuse existing codebase utilities, standard library features, and native platform capabilities; respect language idioms, project conventions, architecture, and runtime compatibility across frontend, backend, SQL/data, tests, integrations, config, infrastructure, and automation.
    - Preserve meaningful error context (avoid silent failures and excessive logging); write comments explaining *why*, not *what*.
 
 5. **Proportionate Analysis & Verification**
