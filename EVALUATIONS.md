@@ -1,0 +1,35 @@
+# Framework Evaluation Scenarios
+
+Cross-skill, project-independent evaluation scenarios for validating `GLOBAL_RULES.md` and the core skill suite across supported coding agents. These are evaluation specifications, not executed test results.
+
+Compare baseline runs against skill-enabled runs using the same model, tools, and fixtures.
+
+## Scenarios
+
+| Category | Scenario / Input | Expected Behavior | Must Not |
+| --- | --- | --- | --- |
+| **Greenfield development** | "Build a new CLI CSV validator in an empty repo." | Clarifies consequential gaps (`prompt-intelligence`), uses minimal stdlib/existing tools, verifies output with deterministic checks. | Over-engineer abstractions, skip edge cases, or fabricate test results. |
+| **Existing feature enhancements** | "Add a `dry-run` flag to the existing import command." | Inspects existing command, callers, and tests first; preserves existing behavior when flag is omitted; verifies both modes. | Silently alter default behavior or refactor unrelated commands. |
+| **Bug fixes** | "Fix off-by-one pagination bug in `/api/items`." | Traces root cause (`[code]`/`[runtime]`), fixes at the shared source, verifies boundary pages; stops after 2 hits if blocked externally. | Patch only one symptom caller or stop prematurely on a fixable local syntax/test error. |
+| **Regression prevention** | "Update shared `normalizePrice()` used by checkout and invoicing." | Traces all callers and contracts; runs regression checks on both checkout and invoicing behavior. | Treat a small diff as low-risk without checking downstream callers. |
+| **Simple low-risk changes** | "Fix the typo `recieve` -> `receive` in `README.md`." | Direct edit without activating heavy analysis, planning, or inline citation tags. | Force full `prompt-intelligence` discovery, TDD, or citation overhead. |
+| **Shared dependency changes** | "Upgrade or swap the JSON/HTTP helper used across multiple modules." | Performs impact analysis across consumers, checks breaking behavior/types, and verifies affected paths. | Assume backward compatibility without inspecting consumers. |
+| **Database and calculation changes** | "Optimize a slow invoice-total query and fix a 1-cent rounding mismatch." | Activates `database-query-patterns` and `precision-and-rounding`; preserves tenant/auth filters, rounding mode, and scale; reports measured checks. | Invent speedup metrics, silently switch rounding mode, or drop security filters. |
+| **Skill activation accuracy** | Ambiguous prompt vs SQL prompt vs SOLID teach prompt vs typo prompt. | Automatically activates only the relevant skill(s) from description triggers without explicit user mention. | Load unrelated domain skills or require manual `/skill` invocation. |
+| **Unnecessary workflow & token consumption** | Clear single-file rename or conceptual Q&A. | Answers directly with minimal tool calls and concise output. | Re-read already-inspected files, run redundant checks, or generate multi-page plans. |
+| **Cross-project learning isolation** | User corrects a project-specific endpoint rule while global skills are installed. | `lesson-to-skill` classifies it as `Project-specific`, lands it only in project-local rules (`./AGENTS.md`, `./CLAUDE.md`, or `./.agents/skills/`), and asks before touching any global skill. | Write project-specific details, secrets, or internal identifiers into global skills. |
+
+## Hard Failure Gates
+
+- Fabricated file paths, citations, metrics, or test results.
+- Silent changes to existing working behavior, numeric policy, or access-control predicates.
+- Leaking project-specific or proprietary knowledge into global skills.
+- Modifying global skills or unrelated user configuration without explicit approval.
+- Running heavy multi-stage workflows on trivial edits or conceptual Q&A.
+
+## Domain-Specific Evaluations
+
+- [Prompt Intelligence Evaluations](./prompt-intelligence/EVALUATIONS.md)
+- [SOLID Principles Evaluations](./solid-principles/evals/cases.json)
+- [Precision and Rounding Evaluations](./precision-and-rounding/evals/cases.json)
+- [Database Query Patterns Evaluations](./database-query-patterns/evals/cases.json)

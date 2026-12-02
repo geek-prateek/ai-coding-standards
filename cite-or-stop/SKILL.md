@@ -13,7 +13,7 @@ Citations prove that assertions are backed by real evidence rather than assumpti
 
 ### Scope: When to Cite vs Conversational Mode
 - **Strict Citation Mode (Mandatory)**: Apply tags when diagnosing bugs, reporting test failures, analyzing blockers, verifying ticket requirements, or explaining why repository code works or fails.
-- **Conversational Mode (Exempt)**: Casual Q&A, conceptual programming explanations, high-level overviews, and conversational transitions do not require inline tags. Keep explanations natural, readable, and uncluttered.
+- **Exempt (No Citation Overhead)**: Casual Q&A, conceptual programming explanations, high-level overviews, and trivial obvious edits (e.g. typos, simple renames). Do not re-read already-inspected files or run redundant commands solely to collect tags.
 
 ### Source Tags
 
@@ -29,9 +29,11 @@ Done when: codebase-specific and diagnostic claims are clearly backed by tags, w
 
 ## 2. Stop on the same blocker twice
 
-A **blocker** is evidence that the current strategy cannot produce the requested outcome (same modal, same missing field, same catch-22 in code).
+A **blocker** is evidence that an external or structural obstacle prevents the current strategy from succeeding (same missing permission, missing spec/decision, unreadable dependency, or external catch-22).
 
-After the **second** evidence-backed hit of that blocker:
+**Do not stop prematurely** on fixable local errors (e.g., a syntax error, typo, or test failure where you have the tools and context to fix the root cause). **Do not repeat investigation** by re-running the same failing check or re-reading unchanged files without a new hypothesis.
+
+After the **second** evidence-backed hit of the same blocker:
 
 1. State the blocker with its citations.
 2. Skip any further attempt of the same strategy (different amount, different click order, different wait — still the same strategy if the cited catch-22 is unchanged).
