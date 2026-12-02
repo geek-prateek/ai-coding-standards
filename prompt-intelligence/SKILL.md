@@ -67,7 +67,7 @@ Objective → Intended changes → Behavior to preserve → Impact & constraints
 
 Preserve user intent and unresolved decisions. In Preflight mode, return a copy-ready improved prompt; otherwise execute the requested work.
 
-Follow existing conventions and permissions. Prefer the smallest sufficient solution. Do not introduce unnecessary abstractions, dependencies, agents, or reports.
+Follow existing conventions, idioms, and permissions. Prefer the clearest, simplest sufficient solution—readable, debuggable, and maintainable by humans without AI—over cleverness or minimum line count. Do not introduce unnecessary abstractions, indirection, dependencies, agents, or reports.
 
 Coordinate with installed skills without duplicating their workflows:
 

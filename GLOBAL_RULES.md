@@ -6,15 +6,19 @@
 
 2. **Existing Behavior Preservation**
    - Inspect existing code, callers, tests, configuration, and contracts before making changes.
-   - Preserve working behavior, public interfaces, numeric/rounding semantics, query semantics, and authorization boundaries unless an intentional change is requested and verified.
+   - Preserve working behavior, public interfaces, security, data integrity, required performance, numeric/rounding semantics, and query semantics unless an intentional change is requested and verified.
 
 3. **Scope Control**
    - Separate intended changes from unrelated code. Never silently expand scope, refactor unrelated files, or treat recommendations as approved requirements.
    - Ask only questions whose answers materially affect correctness, compatibility, or safety.
 
-4. **Simplicity & Reuse**
-   - Prefer existing codebase utilities, standard library features, and native platform capabilities over new dependencies or speculative abstractions.
-   - Implement the smallest clean, maintainable solution that satisfies the requirement.
+4. **Human-First Simplicity, Clarity & Reuse**
+   - Prefer clarity over cleverness and readability over fewer lines of code (simplicity is not minimum line count, nor unnecessary verbosity).
+   - Use meaningful names, straightforward control flow, explicit business logic, and cohesive methods without excessive fragmentation.
+   - Keep important intermediate values, decisions, and state changes easy to inspect and debug.
+   - Avoid unnecessary abstractions, indirection, deep nesting, long chaining, complex one-liners, speculative design patterns, and unneeded dependencies.
+   - Reuse existing codebase utilities, standard library features, and native platform capabilities; respect language idioms and project conventions across code, queries, tests, config, and automation.
+   - Preserve meaningful error context (avoid silent failures and excessive logging); write comments explaining *why*, not *what*.
 
 5. **Proportionate Analysis & Verification**
    - Scale investigation, impact analysis, and regression verification to risk and blast radius, not diff size alone.

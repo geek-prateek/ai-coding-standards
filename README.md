@@ -4,7 +4,7 @@
 
 **Understand. Preserve. Apply. Verify. Improve.**
 
-A lightweight, universal, project-independent AI engineering standards framework built on the open [Agent Skills](https://agentskills.io) specification. Works across greenfield and brownfield projects regardless of language, framework, or architecture.
+A lightweight, universal, project-independent AI engineering standards framework built on the open [Agent Skills](https://agentskills.io) specification. Works across greenfield and brownfield projects regardless of language, framework, or architecture—keeping AI-generated code **readable, debuggable, and maintainable by human developers**.
 
 ---
 
@@ -12,7 +12,7 @@ A lightweight, universal, project-independent AI engineering standards framework
 
 | Component | Purpose |
 | :--- | :--- |
-| **[`GLOBAL_RULES.md`](./GLOBAL_RULES.md)** | Concise, technology-independent global rules for automatic activation, behavior preservation, scope control, simplicity, verification, conflict resolution, and learning isolation. |
+| **[`GLOBAL_RULES.md`](./GLOBAL_RULES.md)** | Concise, technology-independent global rules for automatic activation, behavior preservation, scope control, human-first clarity/debuggability, reuse, verification, conflict resolution, and learning isolation. |
 | **[`prompt-intelligence`](./prompt-intelligence/SKILL.md)** | Clarify ambiguity, analyze impact/blast radius, separate intended changes from existing behavior, and scale regression verification proportionally. |
 | **[`cite-or-stop`](./cite-or-stop/SKILL.md)** | Enforce evidence-backed claims in diagnostic/verification work, prevent repeated failed retries, and avoid unnecessary overhead on trivial edits. |
 | **[`lesson-to-skill`](./lesson-to-skill/SKILL.md)** | Convert confirmed mistakes into reusable rules while isolating project-specific, technology-specific, and universal lessons. |

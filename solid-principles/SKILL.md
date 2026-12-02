@@ -30,7 +30,7 @@ Help a developer understand *why* a design choice matters and help a coding agen
 2. **Evidence**: Read relevant implementations, usage sites, tests, dependency registrations, configuration, and existing patterns. Collect file/line evidence when available.
 3. **Diagnose**: Identify a concrete maintenance, correctness, testing, or extensibility cost. Separate observed facts from assumptions. A principle label alone is never proof.
 4. **Decide**: Compare no change, minimal local change, and larger abstraction. Prefer no change where current design is adequate. Do not force all five principles.
-5. **Implement** (only when requested): Make the smallest coherent diff, preserve public behavior and compatibility, follow project conventions, avoid unrelated cleanup.
+5. **Implement** (only when requested): Make the smallest coherent diff, keep methods cohesive without excessive fragmentation, preserve public behavior and compatibility, follow project idioms/conventions, and avoid unrelated cleanup.
 6. **Verify**: Exercise focused tests plus relevant broader checks if available. Explicitly report commands, pass/fail/not run, remaining risks, and any contract changes.
 7. **Explain**: Show the before/after design, measurable benefit, alternative rejected, and any learning takeaway.
 

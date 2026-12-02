@@ -59,7 +59,7 @@ Use [pattern decisions](references/pattern-decisions.md). Options include preser
 
 ### 5. Implement with operational safety
 
-Respect access-control predicates, parameterization, engine semantics, existing transaction/isolation strategy, migration conventions, and backwards compatibility. For schema/index changes, assess write overhead, maintenance, lock/online build capability, deployment sequencing, and rollback. Avoid production query/DDL execution without explicit authorization.
+Respect access-control predicates, parameterization, engine semantics, existing transaction/isolation strategy, migration conventions, and backwards compatibility. Keep query shape readable and debuggable—avoid opaque chaining or premature query-builder abstractions. For schema/index changes, assess write overhead, maintenance, lock/online build capability, deployment sequencing, and rollback. Avoid production query/DDL execution without explicit authorization.
 
 ### 6. Verify both semantics and performance
 

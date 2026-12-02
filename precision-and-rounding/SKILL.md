@@ -54,7 +54,7 @@ Follow [project-discovery.md](references/project-discovery.md). Read relevant co
 
 `source/input → parse → numeric representation → math → quantize/round → aggregate → storage → serialize → UI/report`
 
-For each rounding boundary record: *operation, value scale, numeric type, mode, midpoint behavior, sign handling, configuration origin, and evidence*. Distinguish intermediate and final rounding, plus display-only formatting. Do not assume all stages share one policy.
+For each rounding boundary record: _operation, value scale, numeric type, mode, midpoint behavior, sign handling, configuration origin, and evidence_. Distinguish intermediate and final rounding, plus display-only formatting. Do not assume all stages share one policy.
 
 ### 3. Resolve authority and conflicts
 
@@ -68,7 +68,7 @@ Consider binary floating-point representation, scale and type limits, intermedia
 
 ### 5. Choose the smallest compatible change
 
-Prefer the existing helper/configuration and established dependency boundaries. Explicitly avoid scattered calls to rounding functions, duplicating a utility, widening data types across the project, or introducing a new rounding strategy without authorization.
+Prefer the existing helper/configuration and established dependency boundaries. Keep calculation stages and rounding boundaries explicit and easy to inspect/debug; avoid scattered rounding calls, duplicating utilities, widening data types across the project, or introducing a new rounding strategy without authorization.
 
 For an intentional policy change, prepare a compatibility and migration plan (stored data, APIs, caches, client code, historic calculations, feature flags if applicable). See [policy-decisions.md](references/policy-decisions.md).
 
