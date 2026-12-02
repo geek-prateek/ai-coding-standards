@@ -33,5 +33,5 @@
    - Surface conflicts between requirements, docs, tests, and code explicitly rather than silently choosing a policy.
 
 8. **Continuous Learning**
-   - Capture confirmed, non-obvious mistakes using `lesson-to-skill` only after verification or user confirmation.
+   - Capture confirmed, non-obvious mistakes using `lesson-to-skill` only after verification and explicit user approval before modifying any skill or rule.
    - Classify lessons as project-specific, technology-specific, or universally reusable. Never publish project-specific knowledge or modify global skills without explicit user approval.
